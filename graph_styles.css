@@ -1,0 +1,352 @@
+
+/* ── 20. GRAPH VISUALIZER ────────────────────────────────── */
+
+/* Layout: 2-column like other visualizers, but wider right panel */
+.graph-visualizer-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: var(--sp-8);
+  align-items: start;
+}
+
+/* Graph-specific select dropdown */
+.graph-select {
+  width: 100%;
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius);
+  border: 1px solid var(--clr-border-2);
+  background: var(--clr-bg-2);
+  color: var(--clr-text);
+  font-family: var(--font-sans);
+  font-size: .9rem;
+  font-weight: 500;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2364748b' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.graph-select:focus {
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16,185,129,.2);
+}
+.graph-select option { background: var(--clr-surface); }
+
+/* Step prev/next row */
+.graph-step-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.graph-step-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--clr-border-2);
+  background: var(--clr-surface-2);
+  color: var(--clr-text-muted);
+  font-size: .8rem;
+  font-weight: 600;
+  transition: color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+  flex: 1;
+  justify-content: center;
+}
+.graph-step-btn:hover:not(:disabled) {
+  color: var(--clr-text);
+  background: rgba(16,185,129,.12);
+  border-color: rgba(16,185,129,.4);
+}
+.graph-step-btn:disabled { opacity: .4; cursor: not-allowed; }
+
+.graph-step-counter {
+  font-family: var(--font-mono);
+  font-size: .8rem;
+  font-weight: 700;
+  color: var(--clr-text-muted);
+  text-align: center;
+  white-space: nowrap;
+  padding: 0 var(--sp-1);
+}
+
+/* Speed slider group */
+.speed-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.speed-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.speed-value {
+  font-size: .78rem;
+  font-weight: 700;
+  color: #10b981;
+}
+.speed-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #10b981 var(--pct, 50%), var(--clr-surface-2) var(--pct, 50%));
+  outline: none;
+  cursor: pointer;
+}
+.speed-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px rgba(16,185,129,.5);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease);
+}
+.speed-slider::-webkit-slider-thumb:hover { transform: scale(1.2); }
+.speed-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: .65rem;
+  color: var(--clr-text-faint);
+}
+
+/* Queue/Stack display */
+.graph-ds-display {
+  background: var(--clr-bg-2);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+  padding: var(--sp-3) var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.graph-ds-label {
+  font-size: .7rem;
+  font-weight: 700;
+  color: var(--clr-text-muted);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.graph-ds-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+  min-height: 28px;
+  align-items: center;
+}
+.graph-ds-empty {
+  font-size: .8rem;
+  color: var(--clr-text-faint);
+}
+.graph-ds-pill {
+  padding: 2px 10px;
+  border-radius: 100px;
+  font-family: var(--font-mono);
+  font-size: .78rem;
+  font-weight: 700;
+  background: rgba(16,185,129,.15);
+  color: #34d399;
+  border: 1px solid rgba(16,185,129,.3);
+  animation: graphPillIn .2s var(--ease-bounce) forwards;
+}
+.graph-ds-pill.current {
+  background: rgba(6,182,212,.2);
+  color: #22d3ee;
+  border-color: rgba(6,182,212,.4);
+}
+
+@keyframes graphPillIn {
+  from { opacity: 0; transform: scale(.7); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ── Right panel ────────────────────────────────────────── */
+.graph-right-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.graph-canvas-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Color legend */
+.graph-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--clr-text-muted);
+}
+.legend-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Canvas wrap */
+.graph-canvas-wrap {
+  position: relative;
+  width: 100%;
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  min-height: 420px;
+}
+.graph-canvas {
+  display: block;
+  width: 100%;
+  height: 420px;
+  cursor: grab;
+}
+.graph-canvas:active { cursor: grabbing; }
+
+.graph-canvas-hint {
+  font-size: .75rem;
+  color: var(--clr-text-faint);
+  text-align: center;
+  padding: var(--sp-1) 0;
+}
+
+/* Step explanation panel */
+.step-panel {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-5) var(--sp-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-height: 90px;
+  transition: border-color var(--dur) var(--ease);
+}
+.step-panel.active { border-color: rgba(16,185,129,.35); }
+
+.step-panel-header {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.step-badge {
+  padding: 3px 12px;
+  border-radius: 100px;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  background: rgba(16,185,129,.15);
+  color: #34d399;
+  border: 1px solid rgba(16,185,129,.3);
+}
+.step-algo-tag {
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: .7rem;
+  font-weight: 700;
+  background: rgba(99,102,241,.15);
+  color: var(--clr-primary-lt);
+  border: 1px solid rgba(99,102,241,.25);
+}
+.step-explanation {
+  font-size: .9rem;
+  color: var(--clr-text-muted);
+  line-height: 1.65;
+  transition: opacity .2s var(--ease);
+}
+.step-explanation.changing { opacity: 0; }
+
+/* Traversal order */
+.traversal-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.traversal-label {
+  font-size: .75rem;
+  font-weight: 700;
+  color: var(--clr-text-muted);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.traversal-order {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  min-height: 36px;
+  align-items: center;
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--clr-bg-2);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+}
+.traversal-empty { font-size: .8rem; color: var(--clr-text-faint); }
+.traversal-node {
+  padding: 3px 12px;
+  border-radius: 100px;
+  font-family: var(--font-mono);
+  font-size: .8rem;
+  font-weight: 800;
+  animation: travNodeIn .3s var(--ease-bounce) forwards;
+}
+.traversal-node.bfs-node  { background: rgba(6,182,212,.2);  color: #22d3ee; border: 1px solid rgba(6,182,212,.35); }
+.traversal-node.dfs-node  { background: rgba(139,92,246,.2); color: #a78bfa; border: 1px solid rgba(139,92,246,.35); }
+.traversal-node.dijk-node { background: rgba(16,185,129,.2); color: #34d399; border: 1px solid rgba(16,185,129,.35); }
+.traversal-arrow {
+  color: var(--clr-text-faint);
+  font-size: .85rem;
+  display: flex;
+  align-items: center;
+}
+
+@keyframes travNodeIn {
+  from { opacity: 0; transform: scale(.6) translateY(-8px); }
+  to   { opacity: 1; transform: scale(1)  translateY(0); }
+}
+
+/* Dijkstra distance table section */
+.dijkstra-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.dijkstra-section.hidden { display: none; }
+
+.dijkstra-row-current { background: rgba(6,182,212,.08) !important; }
+.dijkstra-row-settled { background: rgba(16,185,129,.06) !important; }
+.dijkstra-row-path    { background: rgba(139,92,246,.08) !important; }
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .graph-visualizer-layout {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .graph-legend { gap: var(--sp-3); }
+  .graph-canvas { height: 320px; }
+  .graph-canvas-wrap { min-height: 320px; }
+  .graph-step-row { gap: var(--sp-1); }
+}

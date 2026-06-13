@@ -1,0 +1,161 @@
+# Graph Visualizer Module — Implementation Plan
+
+## Overview
+Add a full-featured **Graph Visualizer** as the 4th module in the Data Structure Visualizer website. Maintains identical design language, navigation, learn/quiz patterns as Stack, Queue, and Linked List.
+
+## Proposed Changes
+
+---
+
+### Home Page Card
+
+#### [MODIFY] [index.html](file:///c:/Users/karan/OneDrive/Desktop/visualizer%20website/index.html)
+- Add a 4th card to the `.card-grid` for "Graph"
+- Color: Emerald/teal green (`#059669` → `#10b981`) to differentiate from existing pink/cyan/purple
+- Tags: `BFS / DFS`, `Dijkstra`, `Traversal`
+
+---
+
+### Graph Visualizer HTML Section
+
+#### [MODIFY] [index.html](file:///c:/Users/karan/OneDrive/Desktop/visualizer%20website/index.html)
+Add `<section id="graph-visualizer">` with:
+
+**Learn Section:**
+- What is a Graph? (vertices, edges)
+- Directed vs Undirected diagram
+- Weighted vs Unweighted
+- Real-world examples (4 cards)
+- Algorithm intro cards for BFS, DFS, Dijkstra
+- Time complexity table
+- Quiz CTA button
+
+**Visualizer Layout (2-col):**
+- **Left Panel (controls):**
+  - Algorithm dropdown (BFS / DFS / Dijkstra)
+  - Start Node selector (A–J)
+  - Animation controls: Start, Pause/Resume, Reset, Prev Step, Next Step, Restart
+  - Speed slider
+  - Stats: Step Counter, Visited Count, Queue/Stack display
+  - Algorithm info box (description, complexity, applications)
+  - Message box
+
+- **Right Panel (graph + explanation):**
+  - `<canvas id="graph-canvas">` — interactive, draggable nodes
+  - Color legend row (Unvisited / Visiting / Visited / Current / Path)
+  - Step Explanation panel (step number + description)
+  - Traversal order display
+  - Dijkstra distance table (shown only for Dijkstra)
+
+---
+
+### Navigation
+
+#### [MODIFY] [index.html](file:///c:/Users/karan/OneDrive/Desktop/visualizer%20website/index.html)
+- Add `card-graph` keyboard listener
+- Update `openVisualizer()` to handle `'graph'` type
+- Update `goHome()` to hide graph section
+
+---
+
+### Graph CSS
+
+#### [MODIFY] [style.css](file:///c:/Users/karan/OneDrive/Desktop/visualizer%20website/style.css)
+New styles for:
+- `.graph-canvas-wrap` — canvas container with border/bg
+- `.graph-canvas` — the canvas element itself
+- `.graph-legend` — color-coded state legend row
+- `.algo-select`, `.node-select` — styled dropdowns matching existing inputs
+- `.anim-controls` — row of animation buttons
+- `.speed-group` — slider + label
+- `.step-panel` — explanation box with step number
+- `.traversal-order` — scrollable pill list of visited nodes
+- `.dijkstra-table` — distance table for Dijkstra
+- `.graph-stat-row` — inline queue/stack display
+- Node color states via canvas (JS-controlled, not CSS classes)
+
+---
+
+### Graph JavaScript
+
+#### [MODIFY] [script.js](file:///c:/Users/karan/OneDrive/Desktop/visualizer%20website/script.js)
+
+**Section 11 — Graph Data & Rendering:**
+- Predefined weighted graph: 10 nodes (A–J), ~15 edges with weights
+- `graphNodes[]` — `{id, label, x, y, state}` (state: unvisited/visiting/visited/current/path)
+- `graphEdges[]` — `{from, to, weight, highlighted}`
+- `renderGraph()` — canvas draw loop: edges (with weights), nodes (colored by state), labels
+- Drag-and-drop: `mousedown`, `mousemove`, `mouseup` on canvas
+
+**Section 12 — Algorithm Engine:**
+- Step recording: each algorithm generates `steps[]` — array of snapshots `{nodeStates, edgeStates, explanation, queueState, distTable}`
+- `generateBFSSteps(startNode)`
+- `generateDFSSteps(startNode)`
+- `generateDijkstraSteps(startNode)`
+
+**Section 13 — Animation Controller:**
+- `currentStep`, `totalSteps`, `isPlaying`, `animInterval`
+- `startAnimation()`, `pauseAnimation()`, `resumeAnimation()`, `resetGraph()`
+- `goToStep(n)` — applies step snapshot to graph state, re-renders, updates explanation panel
+- `prevStep()`, `nextStep()`
+- Speed slider: maps 1–10 to 2000ms–100ms interval
+
+**Section 14 — UI Updates:**
+- `updateGraphStats()` — step counter, visited count
+- `updateExplanationPanel(step)` — updates step text, queue/stack display
+- `updateDijkstraTable(step)` — builds distance table rows
+- `showGraphMessage(text, type)`
+
+**Section 15 — Graph Quiz:**
+- 5 MCQ questions about Graph Basics, BFS, DFS, Dijkstra, Applications
+- Reuses existing `openQuiz()` modal with `GRAPH_QUIZ_QUESTIONS`
+
+---
+
+## Graph Definition (predefined)
+
+```
+Nodes: A B C D E F G H I J (10 nodes, scattered positions)
+
+Edges (undirected, weighted):
+A–B: 4    A–C: 2
+B–C: 1    B–D: 5
+C–E: 10   C–F: 8
+D–E: 2    D–G: 6
+E–F: 3    E–H: 7
+F–J: 9    G–H: 1
+G–I: 4    H–I: 2
+I–J: 3
+```
+
+---
+
+## Algorithm Step States
+
+| State | Color | Canvas Fill |
+|---|---|---|
+| Unvisited | Dark slate | `#1a1d35` |
+| Visiting | Amber | `#f59e0b` |
+| Visited | Emerald | `#10b981` |
+| Current | Cyan | `#06b6d4` |
+| Shortest Path | Purple | `#8b5cf6` |
+
+---
+
+## Verification Plan
+
+### Manual Verification
+1. Open `index.html` — Graph card appears in home grid
+2. Click Graph card — navigates to Graph section
+3. Learn section renders correctly with diagrams/tables
+4. Graph canvas renders 10 nodes with edges and weights
+5. Nodes are draggable
+6. BFS from A: step through all steps, verify queue display and traversal order
+7. DFS from A: verify depth-first order and backtracking explanation
+8. Dijkstra from A: verify distance table updates at each step, final shortest path highlighted
+9. Pause/Resume/Prev/Next work correctly
+10. Speed slider changes animation rate
+11. Reset clears all highlights
+12. Quiz modal opens, 5 questions work, score screen shows
+13. Back button returns to home
+14. Responsive on 900px and 640px breakpoints

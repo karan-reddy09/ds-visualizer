@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Interactive Data Structure Visualizer — learn stacks, queues, linked lists, and graphs through beautiful animations." />
+  <title>Data Structure Visualizer</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <div class="header-logo">
+        <!-- SVG icon: stacked blocks -->
+        <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="6"  y="28" width="28" height="8" rx="3" fill="url(#g1)"/>
+          <rect x="6"  y="18" width="28" height="8" rx="3" fill="url(#g2)"/>
+          <rect x="6"  y="8"  width="28" height="8" rx="3" fill="url(#g3)"/>
+          <defs>
+            <linearGradient id="g1" x1="6" y1="28" x2="34" y2="36" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#6366f1"/><stop offset="1" stop-color="#8b5cf6"/>
+            </linearGradient>
+            <linearGradient id="g2" x1="6" y1="18" x2="34" y2="26" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#8b5cf6"/><stop offset="1" stop-color="#a78bfa"/>
+            </linearGradient>
+            <linearGradient id="g3" x1="6" y1="8" x2="34" y2="16" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#a78bfa"/><stop offset="1" stop-color="#c4b5fd"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="logo-text">Data Structure Visualizer</span>
+      </div>
+
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="#home"       class="nav-link active" id="nav-home">Home</a>
+        <a href="#visualizer" class="nav-link"         id="nav-visualizer">Visualizer</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN ===================== -->
+  <main id="main-content">
+
+    <!-- -------- HOME / CARD MENU -------- -->
+    <section id="home" class="page-section home-section" aria-label="Homepage">
+
+      <!-- Hero -->
+      <div class="hero">
+        <div class="hero-badge">Interactive Learning</div>
+        <h1 class="hero-title">
+          Visualize Data<br/>
+          <span class="gradient-text">Structures</span> in Motion
+        </h1>
+        <p class="hero-subtitle">
+          Understand how classic data structures work under the hood with
+          step-by-step animated visualizations. Pick a structure and start exploring.
+        </p>
+      </div>
+
+      <!-- Card menu -->
+      <div class="card-grid" role="list" aria-label="Available visualizers">
+
+        <!-- Stack card (active) -->
+        <article class="ds-card active-card" role="listitem" id="card-stack" tabindex="0"
+                 aria-label="Stack Visualizer — Click to open">
+          <div class="card-glow"></div>
+          <div class="card-icon">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="8"  y="34" width="32" height="8" rx="3" fill="url(#cs1)"/>
+              <rect x="8"  y="22" width="32" height="8" rx="3" fill="url(#cs2)"/>
+              <rect x="8"  y="10" width="32" height="8" rx="3" fill="url(#cs3)"/>
+              <defs>
+                <linearGradient id="cs1" x1="8" y1="34" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#6366f1"/><stop offset="1" stop-color="#8b5cf6"/>
+                </linearGradient>
+                <linearGradient id="cs2" x1="8" y1="22" x2="40" y2="30" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#8b5cf6"/><stop offset="1" stop-color="#a78bfa"/>
+                </linearGradient>
+                <linearGradient id="cs3" x1="8" y1="10" x2="40" y2="18" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#a78bfa"/><stop offset="1" stop-color="#c4b5fd"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="card-content">
+            <h2 class="card-title">Stack</h2>
+            <p class="card-desc">Last-In, First-Out (LIFO) — push and pop elements with smooth animations.</p>
+            <ul class="card-tags">
+              <li>LIFO</li><li>Push / Pop</li><li>O(1) ops</li>
+            </ul>
+          </div>
+          <button class="card-btn" id="btn-open-stack" onclick="openVisualizer('stack')">
+            Launch <span aria-hidden="true">→</span>
+          </button>
+        </article>
+
+        <!-- Queue card (active) -->
+        <article class="ds-card active-card" role="listitem" id="card-queue" tabindex="0"
+                 aria-label="Queue Visualizer — Click to open">
+          <div class="card-glow" style="background:radial-gradient(circle,rgba(6,182,212,.25),transparent 70%)"></div>
+          <div class="card-icon">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="4"  y="18" width="10" height="12" rx="3" fill="url(#cq1)"/>
+              <rect x="19" y="18" width="10" height="12" rx="3" fill="url(#cq2)"/>
+              <rect x="34" y="18" width="10" height="12" rx="3" fill="url(#cq3)"/>
+              <path d="M14 24h5M29 24h5" stroke="#67e8f9" stroke-width="2" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="cq1" x1="4" y1="18" x2="14" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#0891b2"/><stop offset="1" stop-color="#06b6d4"/></linearGradient>
+                <linearGradient id="cq2" x1="19" y1="18" x2="29" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#06b6d4"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+                <linearGradient id="cq3" x1="34" y1="18" x2="44" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#67e8f9"/></linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="card-content">
+            <h2 class="card-title">Queue</h2>
+            <p class="card-desc">First-In, First-Out (FIFO) — enqueue and dequeue elements with smooth animations.</p>
+            <ul class="card-tags" style="--tag-clr:#06b6d4;--tag-bg:rgba(6,182,212,.15);--tag-border:rgba(6,182,212,.3)">
+              <li>FIFO</li><li>Enqueue / Dequeue</li><li>O(1) ops</li>
+            </ul>
+          </div>
+          <button class="card-btn" id="btn-open-queue" onclick="openVisualizer('queue')"
+                  style="background:linear-gradient(135deg,#0891b2,#06b6d4);box-shadow:0 4px 16px rgba(6,182,212,.35)">
+            Launch <span aria-hidden="true">→</span>
+          </button>
+        </article>
+
+        <!-- Linked List card (active) -->
+        <article class="ds-card active-card" role="listitem" id="card-linkedlist" tabindex="0"
+                 aria-label="Linked List Visualizer — Click to open">
+          <div class="card-glow" style="background:radial-gradient(circle,rgba(236,72,153,.25),transparent 70%)"></div>
+          <div class="card-icon">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="4"  y="18" width="10" height="12" rx="3" fill="url(#cll1)"/>
+              <rect x="22" y="18" width="10" height="12" rx="3" fill="url(#cll2)"/>
+              <rect x="34" y="18" width="10" height="12" rx="3" fill="url(#cll3)"/>
+              <path d="M14 24h8M32 24h2" stroke="#f472b6" stroke-width="2" stroke-linecap="round"/>
+              <polygon points="20,21 24,24 20,27" fill="#f472b6"/>
+              <polygon points="34,21 38,24 34,27" fill="#f472b6"/>
+              <defs>
+                <linearGradient id="cll1" x1="4" y1="18" x2="14" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#be185d"/><stop offset="1" stop-color="#db2777"/></linearGradient>
+                <linearGradient id="cll2" x1="22" y1="18" x2="32" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#db2777"/><stop offset="1" stop-color="#ec4899"/></linearGradient>
+                <linearGradient id="cll3" x1="34" y1="18" x2="44" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#ec4899"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="card-content">
+            <h2 class="card-title">Linked List</h2>
+            <p class="card-desc">Nodes connected by pointers — insert, delete, and traverse with smooth animations.</p>
+            <ul class="card-tags" style="--tag-clr:#ec4899;--tag-bg:rgba(236,72,153,.15);--tag-border:rgba(236,72,153,.3)">
+              <li>Nodes</li><li>Pointers</li><li>Traversal</li>
+            </ul>
+          </div>
+          <button class="card-btn" id="btn-open-linkedlist" onclick="openVisualizer('linkedlist')"
+                  style="background:linear-gradient(135deg,#be185d,#db2777);box-shadow:0 4px 16px rgba(236,72,153,.35)">
+            Launch <span aria-hidden="true">→</span>
+          </button>
+        </article>
+
+        <!-- Graph Visualizer card (active) -->
+        <article class="ds-card active-card" role="listitem" id="card-graph" tabindex="0"
+                 aria-label="Graph Visualizer — Click to open">
+          <div class="card-glow" style="background:radial-gradient(circle,rgba(16,185,129,.25),transparent 70%)"></div>
+          <div class="card-icon">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="10" cy="24" r="6" fill="url(#cg1)"/>
+              <circle cx="38" cy="10" r="6" fill="url(#cg2)"/>
+              <circle cx="38" cy="38" r="6" fill="url(#cg3)"/>
+              <circle cx="24" cy="24" r="5" fill="url(#cg4)"/>
+              <line x1="15" y1="22" x2="19" y2="24" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+              <line x1="29" y1="22" x2="33" y2="13" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+              <line x1="29" y1="26" x2="33" y2="35" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+              <line x1="32" y1="10" x2="44" y2="10" stroke="#34d399" stroke-width="0"/>
+              <defs>
+                <linearGradient id="cg1" x1="4" y1="18" x2="16" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#059669"/><stop offset="1" stop-color="#10b981"/></linearGradient>
+                <linearGradient id="cg2" x1="32" y1="4" x2="44" y2="16" gradientUnits="userSpaceOnUse"><stop stop-color="#10b981"/><stop offset="1" stop-color="#34d399"/></linearGradient>
+                <linearGradient id="cg3" x1="32" y1="32" x2="44" y2="44" gradientUnits="userSpaceOnUse"><stop stop-color="#0d9488"/><stop offset="1" stop-color="#14b8a6"/></linearGradient>
+                <linearGradient id="cg4" x1="19" y1="19" x2="29" y2="29" gradientUnits="userSpaceOnUse"><stop stop-color="#047857"/><stop offset="1" stop-color="#059669"/></linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="card-content">
+            <h2 class="card-title">Graph</h2>
+            <p class="card-desc">BFS, DFS & Dijkstra — traverse graphs, find shortest paths, and explore edge relaxation step by step.</p>
+            <ul class="card-tags" style="--tag-clr:#10b981;--tag-bg:rgba(16,185,129,.15);--tag-border:rgba(16,185,129,.3)">
+              <li>BFS / DFS</li><li>Dijkstra</li><li>Traversal</li>
+            </ul>
+          </div>
+          <button class="card-btn" id="btn-open-graph" onclick="openVisualizer('graph')"
+                  style="background:linear-gradient(135deg,#059669,#10b981);box-shadow:0 4px 16px rgba(16,185,129,.35)">
+            Launch <span aria-hidden="true">→</span>
+          </button>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- -------- STACK VISUALIZER -------- -->
+    <section id="visualizer" class="page-section visualizer-section hidden" aria-label="Stack Visualizer">
+
+      <!-- Breadcrumb / back button -->
+      <div class="section-header">
+        <button class="back-btn" id="btn-back" onclick="goHome()" aria-label="Go back to home">
+          <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 5l-5 5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Back
+        </button>
+        <div class="breadcrumb" aria-label="breadcrumb">
+          <span>Home</span>
+          <span aria-hidden="true"> / </span>
+          <span class="breadcrumb-active">Stack Visualizer</span>
+        </div>
+      </div>
+
+      <!-- ======================================================
+           LEARN ABOUT STACK SECTION
+           ====================================================== -->
+      <div class="learn-section" id="learn-section">
+
+        <!-- Section heading -->
+        <div class="learn-header">
+          <div class="learn-badge">📚 Educational Content</div>
+          <h2 class="learn-title">Learn About <span class="gradient-text">Stacks</span></h2>
+          <p class="learn-subtitle">Master the concept before you visualize — read, understand, then take the quiz!</p>
+        </div>
+
+        <!-- Row 1: What is a Stack + LIFO diagram -->
+        <div class="learn-grid learn-grid-2">
+
+          <!-- What is a Stack -->
+          <div class="learn-card learn-card--primary">
+            <div class="learn-card-icon">🗂️</div>
+            <h3 class="learn-card-title">What is a Stack?</h3>
+            <p class="learn-card-body">
+              A <strong>Stack</strong> is a linear data structure that follows a specific order for inserting and removing elements.
+              Think of it like a pile of plates — you can only add or remove from the <em>top</em>.
+            </p>
+            <p class="learn-card-body">
+              It stores items in a <strong>sequential</strong> manner and only allows access to the most recently added item,
+              making it incredibly useful for problems involving reversals, undo operations, and parsing.
+            </p>
+            <ul class="learn-pill-list">
+              <li>Linear Structure</li>
+              <li>Top Access Only</li>
+              <li>Dynamic Size</li>
+            </ul>
+          </div>
+
+          <!-- LIFO Principle with visual diagram -->
+          <div class="learn-card learn-card--lifo">
+            <div class="learn-card-icon">🔄</div>
+            <h3 class="learn-card-title">LIFO Principle</h3>
+            <p class="learn-card-body">
+              <strong>Last In, First Out (LIFO)</strong> — the element added <em>last</em> is the first one to be removed.
+              Imagine stacking books: to reach the bottom book, you must remove all books on top first.
+            </p>
+            <!-- Mini LIFO diagram -->
+            <div class="lifo-diagram" aria-label="LIFO diagram: elements pushed and popped from top">
+              <div class="lifo-col">
+                <span class="lifo-label">Push Order</span>
+                <div class="lifo-el" style="--c:#6366f1">① A</div>
+                <div class="lifo-el" style="--c:#8b5cf6">② B</div>
+                <div class="lifo-el" style="--c:#ec4899">③ C</div>
+                <div class="lifo-arrow">↑ Push</div>
+              </div>
+              <div class="lifo-mid">
+                <div class="lifo-stack-vis">
+                  <div class="lifo-vs-el top" style="--c:#ec4899">C <span class="lifo-top-tag">TOP</span></div>
+                  <div class="lifo-vs-el" style="--c:#8b5cf6">B</div>
+                  <div class="lifo-vs-el" style="--c:#6366f1">A</div>
+                  <div class="lifo-base">BASE</div>
+                </div>
+              </div>
+              <div class="lifo-col">
+                <span class="lifo-label">Pop Order</span>
+                <div class="lifo-el" style="--c:#ec4899">① C</div>
+                <div class="lifo-el" style="--c:#8b5cf6">② B</div>
+                <div class="lifo-el" style="--c:#6366f1">③ A</div>
+                <div class="lifo-arrow">↓ Pop</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: Real-world examples -->
+        <div class="learn-subsection-title">🌍 Real-World Examples</div>
+        <div class="learn-grid learn-grid-3">
+          <div class="learn-example-card">
+            <div class="example-emoji">🍽️</div>
+            <h4>Stack of Plates</h4>
+            <p>In a cafeteria, plates are stacked on top of each other. You always pick the top plate and add new plates to the top — classic LIFO!</p>
+          </div>
+          <div class="learn-example-card">
+            <div class="example-emoji">🔙</div>
+            <h4>Browser Back Button</h4>
+            <p>Every page you visit is pushed onto a history stack. Clicking Back pops the most recent page, taking you to the previous one.</p>
+          </div>
+          <div class="learn-example-card">
+            <div class="example-emoji">↩️</div>
+            <h4>Undo Operation</h4>
+            <p>Text editors push each action onto a stack. Pressing Ctrl+Z pops the last action and reverses it — stacks power every undo feature!</p>
+          </div>
+        </div>
+
+        <!-- Row 3: Operations -->
+        <div class="learn-subsection-title">⚙️ Stack Operations</div>
+        <div class="learn-grid learn-grid-4">
+          <div class="learn-op-card learn-op--push">
+            <div class="op-icon">⬆️</div>
+            <h4 class="op-name">Push</h4>
+            <p class="op-desc">Adds an element to the <strong>top</strong> of the stack. If the stack is full it's called a <em>stack overflow</em>.</p>
+            <code class="op-code">stack.push(x)</code>
+          </div>
+          <div class="learn-op-card learn-op--pop">
+            <div class="op-icon">⬇️</div>
+            <h4 class="op-name">Pop</h4>
+            <p class="op-desc">Removes and returns the <strong>top</strong> element. If empty, it's called a <em>stack underflow</em>.</p>
+            <code class="op-code">stack.pop()</code>
+          </div>
+          <div class="learn-op-card learn-op--peek">
+            <div class="op-icon">👁️</div>
+            <h4 class="op-name">Peek / Top</h4>
+            <p class="op-desc">Returns the <strong>top</strong> element <em>without</em> removing it. Used to inspect the current top value.</p>
+            <code class="op-code">stack.peek()</code>
+          </div>
+          <div class="learn-op-card learn-op--isempty">
+            <div class="op-icon">❓</div>
+            <h4 class="op-name">IsEmpty</h4>
+            <p class="op-desc">Checks whether the stack has <strong>no elements</strong>. Returns <code>true</code> or <code>false</code>.</p>
+            <code class="op-code">stack.isEmpty()</code>
+          </div>
+        </div>
+
+        <!-- Row 4: Time Complexity Table -->
+        <div class="learn-subsection-title">⏱️ Time Complexity</div>
+        <div class="complexity-table-wrap">
+          <table class="complexity-table" aria-label="Stack time complexity">
+            <thead>
+              <tr>
+                <th>Operation</th>
+                <th>Time Complexity</th>
+                <th>Space</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="op-badge op-badge--push">Push</span></td>
+                <td><span class="complexity-badge good">O(1)</span></td>
+                <td>O(1)</td>
+                <td>Constant — always adds to top</td>
+              </tr>
+              <tr>
+                <td><span class="op-badge op-badge--pop">Pop</span></td>
+                <td><span class="complexity-badge good">O(1)</span></td>
+                <td>O(1)</td>
+                <td>Constant — always removes from top</td>
+              </tr>
+              <tr>
+                <td><span class="op-badge op-badge--peek">Peek / Top</span></td>
+                <td><span class="complexity-badge good">O(1)</span></td>
+                <td>O(1)</td>
+                <td>Read only — no modification</td>
+              </tr>
+              <tr>
+                <td><span class="op-badge op-badge--search">Search</span></td>
+                <td><span class="complexity-badge bad">O(n)</span></td>
+                <td>O(1)</td>
+                <td>Must pop elements until found</td>
+              </tr>
+              <tr>
+                <td><span class="op-badge op-badge--isempty">IsEmpty</span></td>
+                <td><span class="complexity-badge good">O(1)</span></td>
+                <td>O(1)</td>
+                <td>Simple size/length check</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Quiz CTA -->
+        <div class="quiz-cta">
+          <div class="quiz-cta-text">
+            <h3>Ready to test your knowledge?</h3>
+            <p>You've read the theory — now challenge yourself with 5 quick questions!</p>
+          </div>
+          <button class="quiz-open-btn" id="btn-open-quiz" onclick="openQuiz()" aria-label="Open stack quiz">
+            🧠 Take the Quiz
+          </button>
+        </div>
+
+      </div><!-- /learn-section -->
+
+      <!-- Divider -->
+      <div class="section-divider" aria-hidden="true">
+        <span>▼ Interactive Visualizer</span>
+      </div>
+
+      <div class="visualizer-layout">
+
+        <!-- Left panel: controls -->
+        <aside class="control-panel" aria-label="Stack controls">
+          <h2 class="panel-title">Stack Controls</h2>
+
+          <!-- Input -->
+          <div class="input-group">
+            <label for="stack-input" class="input-label">Element Value</label>
+            <input
+              type="text"
+              id="stack-input"
+              class="stack-input"
+              placeholder="e.g. 42 or &quot;hello&quot;"
+              maxlength="10"
+              autocomplete="off"
+              aria-describedby="input-hint"
+            />
+            <span class="input-hint" id="input-hint">Max 10 characters</span>
+          </div>
+
+          <!-- Action buttons -->
+          <div class="btn-group">
+            <button class="action-btn push-btn" id="btn-push" onclick="pushElement()" aria-label="Push element onto stack">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M10 4v12M4 10l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Push
+            </button>
+            <button class="action-btn pop-btn"  id="btn-pop"  onclick="popElement()"  aria-label="Pop element from stack">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M10 16V4M4 10l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Pop
+            </button>
+            <button class="action-btn clear-btn" id="btn-clear" onclick="clearStack()" aria-label="Clear all stack elements">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              Clear
+            </button>
+          </div>
+
+          <!-- Stats -->
+          <div class="stats-panel" aria-live="polite" aria-atomic="true">
+            <div class="stat-card" id="stat-size">
+              <span class="stat-label">Stack Size</span>
+              <span class="stat-value" id="stack-size-display">0</span>
+            </div>
+            <div class="stat-card" id="stat-top">
+              <span class="stat-label">Top Element</span>
+              <span class="stat-value" id="stack-top-display">—</span>
+            </div>
+          </div>
+
+          <!-- Message / toast area -->
+          <div class="message-box" id="message-box" role="status" aria-live="polite"></div>
+
+          <!-- Info box -->
+          <div class="info-box">
+            <h3 class="info-title">📖 How Stacks Work</h3>
+            <ul class="info-list">
+              <li><strong>Push</strong> — adds an element to the top</li>
+              <li><strong>Pop</strong>  — removes the top element</li>
+              <li><strong>LIFO</strong> — Last In, First Out principle</li>
+              <li><strong>Peek</strong> — the top element is always visible</li>
+            </ul>
+          </div>
+        </aside>
+
+        <!-- Right panel: visual stack -->
+        <div class="stack-panel" aria-label="Stack visualization">
+          <div class="stack-label-row">
+            <span class="stack-label">Visual Stack</span>
+            <span class="capacity-label" id="capacity-label">0 / 12</span>
+          </div>
+
+          <!-- The stack grows upward — newest element on top -->
+          <div class="stack-wrapper" role="list" aria-label="Stack elements (top is first)">
+            <div class="stack-container" id="stack-container">
+              <!-- elements injected by JS -->
+            </div>
+            <!-- base plate -->
+            <div class="stack-base" aria-hidden="true">
+              <span>BASE</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         QUEUE VISUALIZER SECTION
+         ====================================================== -->
+    <section id="queue-visualizer" class="page-section visualizer-section hidden" aria-label="Queue Visualizer">
+
+      <!-- Breadcrumb / back -->
+      <div class="section-header">
+        <button class="back-btn" onclick="goHome()" aria-label="Go back to home">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12 5l-5 5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Back
+        </button>
+        <div class="breadcrumb" aria-label="breadcrumb">
+          <span>Home</span><span aria-hidden="true"> / </span>
+          <span class="breadcrumb-active">Queue Visualizer</span>
+        </div>
+      </div>
+
+      <!-- ====== LEARN ABOUT QUEUE ====== -->
+      <div class="learn-section" id="queue-learn-section">
+        <div class="learn-header">
+          <div class="learn-badge" style="border-color:rgba(6,182,212,.4);background:rgba(6,182,212,.1);color:#22d3ee">📚 Educational Content</div>
+          <h2 class="learn-title">Learn About <span style="background:linear-gradient(135deg,#06b6d4,#22d3ee,#67e8f9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Queues</span></h2>
+          <p class="learn-subtitle">Understand the Queue before you visualize — read, then take the quiz!</p>
+        </div>
+
+        <!-- Row 1: What is a Queue + FIFO diagram -->
+        <div class="learn-grid learn-grid-2">
+          <div class="learn-card" style="border-color:rgba(6,182,212,.25)">
+            <div class="learn-card-icon">🚶</div>
+            <h3 class="learn-card-title">What is a Queue?</h3>
+            <p class="learn-card-body">A <strong>Queue</strong> is a linear data structure where elements are added at one end (the <em>Rear</em>) and removed from the other end (the <em>Front</em>).</p>
+            <p class="learn-card-body">Think of people standing in a line — the first person to join is the first to be served. This makes queues ideal for scheduling, buffering, and order-preserving tasks.</p>
+            <ul class="learn-pill-list">
+              <li style="background:rgba(6,182,212,.15);color:#22d3ee;border-color:rgba(6,182,212,.3)">Linear Structure</li>
+              <li style="background:rgba(6,182,212,.15);color:#22d3ee;border-color:rgba(6,182,212,.3)">Two Ends</li>
+              <li style="background:rgba(6,182,212,.15);color:#22d3ee;border-color:rgba(6,182,212,.3)">Order Preserving</li>
+            </ul>
+          </div>
+
+          <!-- FIFO diagram -->
+          <div class="learn-card" style="border-color:rgba(6,182,212,.25);background:linear-gradient(135deg,var(--clr-surface),rgba(6,182,212,.06))">
+            <div class="learn-card-icon">🔁</div>
+            <h3 class="learn-card-title">FIFO Principle</h3>
+            <p class="learn-card-body"><strong>First In, First Out (FIFO)</strong> — the element added <em>first</em> is always removed first. Exactly like a checkout queue at a supermarket!</p>
+            <div class="fifo-diagram">
+              <div class="fifo-end-label">ENQUEUE ➜</div>
+              <div class="fifo-track">
+                <div class="fifo-el" style="--qc:#0891b2"><span class="fifo-pos-tag">REAR</span>C</div>
+                <div class="fifo-arrow">←</div>
+                <div class="fifo-el" style="--qc:#06b6d4">B</div>
+                <div class="fifo-arrow">←</div>
+                <div class="fifo-el" style="--qc:#22d3ee"><span class="fifo-pos-tag front-tag">FRONT</span>A</div>
+              </div>
+              <div class="fifo-end-label">➜ DEQUEUE</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Real-world examples -->
+        <div class="learn-subsection-title">🌍 Real-World Examples</div>
+        <div class="learn-grid learn-grid-4">
+          <div class="learn-example-card">
+            <div class="example-emoji">🎟️</div>
+            <h4>Ticket Counter</h4>
+            <p>People queue up to buy tickets. The first person in line gets served first — pure FIFO in action.</p>
+          </div>
+          <div class="learn-example-card">
+            <div class="example-emoji">🛒</div>
+            <h4>Supermarket Billing</h4>
+            <p>Customers line up at a checkout. The first customer to join is billed first and leaves first.</p>
+          </div>
+          <div class="learn-example-card">
+            <div class="example-emoji">🖨️</div>
+            <h4>Printer Queue</h4>
+            <p>Print jobs are sent to a printer queue. The first job submitted is printed first, then the next.</p>
+          </div>
+          <div class="learn-example-card">
+            <div class="example-emoji">📞</div>
+            <h4>Customer Service</h4>
+            <p>Callers on hold are placed in a queue. The caller who waited longest is connected first.</p>
+          </div>
+        </div>
+
+        <!-- Operations -->
+        <div class="learn-subsection-title">⚙️ Queue Operations</div>
+        <div class="learn-grid learn-grid-4">
+          <div class="learn-op-card" style="border-top-color:#06b6d4">
+            <div class="op-icon">➡️</div><h4 class="op-name">Enqueue</h4>
+            <p class="op-desc">Adds an element to the <strong>Rear</strong> of the queue. If full, it's a <em>queue overflow</em>.</p>
+            <code class="op-code">queue.enqueue(x)</code>
+          </div>
+          <div class="learn-op-card" style="border-top-color:#22c55e">
+            <div class="op-icon">⬅️</div><h4 class="op-name">Dequeue</h4>
+            <p class="op-desc">Removes and returns the <strong>Front</strong> element. If empty, it's a <em>queue underflow</em>.</p>
+            <code class="op-code">queue.dequeue()</code>
+          </div>
+          <div class="learn-op-card" style="border-top-color:#f59e0b">
+            <div class="op-icon">👀</div><h4 class="op-name">Front / Rear</h4>
+            <p class="op-desc">Peek at the <strong>Front</strong> (next to leave) or <strong>Rear</strong> (last to join) without removing.</p>
+            <code class="op-code">queue.front()</code>
+          </div>
+          <div class="learn-op-card" style="border-top-color:#8b5cf6">
+            <div class="op-icon">❓</div><h4 class="op-name">IsEmpty</h4>
+            <p class="op-desc">Returns <code>true</code> if the queue has <strong>no elements</strong>. Used before dequeue.</p>
+            <code class="op-code">queue.isEmpty()</code>
+          </div>
+        </div>
+
+        <!-- Time complexity table -->
+        <div class="learn-subsection-title">⏱️ Time Complexity</div>
+        <div class="complexity-table-wrap">
+          <table class="complexity-table">
+            <thead><tr><th>Operation</th><th>Time</th><th>Space</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td><span class="op-badge" style="background:rgba(6,182,212,.15);color:#22d3ee">Enqueue</span></td><td><span class="complexity-badge good">O(1)</span></td><td>O(1)</td><td>Adds to Rear — always constant</td></tr>
+              <tr><td><span class="op-badge" style="background:rgba(34,197,94,.15);color:#4ade80">Dequeue</span></td><td><span class="complexity-badge good">O(1)</span></td><td>O(1)</td><td>Removes from Front — always constant</td></tr>
+              <tr><td><span class="op-badge" style="background:rgba(245,158,11,.15);color:#fbbf24">Front/Rear</span></td><td><span class="complexity-badge good">O(1)</span></td><td>O(1)</td><td>Direct index access — no traversal</td></tr>
+              <tr><td><span class="op-badge" style="background:rgba(239,68,68,.15);color:#f87171">Search</span></td><td><span class="complexity-badge bad">O(n)</span></td><td>O(1)</td><td>Must scan all elements linearly</td></tr>
+              <tr><td><span class="op-badge" style="background:rgba(139,92,246,.15);color:#a78bfa">IsEmpty</span></td><td><span class="complexity-badge good">O(1)</span></td><td>O(1)</td><td>Simple size check</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Quiz CTA -->
+        <div class="quiz-cta" style="background:linear-gradient(135deg,rgba(6,182,212,.12),rgba(34,211,238,.08));border-color:rgba(6,182,212,.3)">
+          <div class="quiz-cta-text">
+            <h3>Ready to test your Queue knowledge?</h3>
+            <p>You've read the theory — now challenge yourself with 5 questions!</p>
+          </div>
+          <button class="quiz-open-btn" onclick="openQueueQuiz()"
+                  style="background:linear-gradient(135deg,#0891b2,#06b6d4);box-shadow:0 4px 20px rgba(6,182,212,.4)">
+            🧠 Take the Quiz
+          </button>
+        </div>
+      </div><!-- /queue-learn-section -->
+
+      <!-- Divider -->
+      <div class="section-divider" aria-hidden="true"><span>▼ Interactive Visualizer</span></div>
+
+      <!-- ====== QUEUE VISUALIZER LAYOUT ====== -->
+      <div class="visualizer-layout">
+
+        <!-- Controls -->
+        <aside class="control-panel" aria-label="Queue controls">
+          <h2 class="panel-title">Queue Controls</h2>
+          <div class="input-group">
+            <label for="queue-input" class="input-label">Element Value</label>
+            <input type="text" id="queue-input" class="stack-input" placeholder='e.g. 42 or "hello"' maxlength="10" autocomplete="off" aria-describedby="queue-input-hint"/>
+            <span class="input-hint" id="queue-input-hint">Max 10 characters</span>
+          </div>
+          <div class="btn-group">
+            <button class="action-btn" id="btn-enqueue" onclick="enqueueElement()"
+                    style="background:linear-gradient(135deg,#0891b2,#06b6d4);box-shadow:0 4px 14px rgba(6,182,212,.3)" aria-label="Enqueue element">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 10H4M10 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Enqueue
+            </button>
+            <button class="action-btn pop-btn" id="btn-dequeue" onclick="dequeueElement()" aria-label="Dequeue element">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M10 16l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Dequeue
+            </button>
+            <button class="action-btn clear-btn" id="btn-clear-queue" onclick="clearQueue()" aria-label="Clear queue">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              Clear Queue
+            </button>
+          </div>
+          <div class="stats-panel">
+            <div class="stat-card" id="q-stat-size"><span class="stat-label">Queue Size</span><span class="stat-value" id="queue-size-display">0</span></div>
+            <div class="stat-card" id="q-stat-front"><span class="stat-label">Front</span><span class="stat-value" id="queue-front-display">—</span></div>
+            <div class="stat-card" id="q-stat-rear"><span class="stat-label">Rear</span><span class="stat-value" id="queue-rear-display">—</span></div>
+          </div>
+          <div class="message-box" id="queue-message-box" role="status" aria-live="polite"></div>
+          <div class="info-box">
+            <h3 class="info-title">📖 How Queues Work</h3>
+            <ul class="info-list">
+              <li><strong>Enqueue</strong> — adds to the Rear</li>
+              <li><strong>Dequeue</strong> — removes from the Front</li>
+              <li><strong>FIFO</strong> — First In, First Out</li>
+              <li><strong>Front/Rear</strong> — both ends are tracked</li>
+            </ul>
+          </div>
+        </aside>
+
+        <!-- Visual queue -->
+        <div class="stack-panel" aria-label="Queue visualization">
+          <div class="stack-label-row">
+            <span class="stack-label">Visual Queue</span>
+            <span class="capacity-label" id="queue-capacity-label">0 / 10</span>
+          </div>
+          <div class="queue-visual-wrap">
+            <div class="queue-ends-row">
+              <span class="queue-end-badge front-badge">⬅ DEQUEUE (Front)</span>
+              <span class="queue-end-badge rear-badge">ENQUEUE (Rear) ➡</span>
+            </div>
+            <div class="queue-track" id="queue-track" role="list" aria-label="Queue elements">
+              <!-- elements injected by JS -->
+            </div>
+            <div class="queue-empty-state" id="queue-empty-state">
+              <span>🚶</span>
+              <p>Queue is empty — Enqueue an element to begin!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         LINKED LIST VISUALIZER SECTION
+         ====================================================== -->
+    <section id="linkedlist-visualizer" class="page-section visualizer-section hidden" aria-label="Linked List Visualizer">
+
+      <!-- Breadcrumb / back -->
+      <div class="section-header">
+        <button class="back-btn" onclick="goHome()" aria-label="Go back to home">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12 5l-5 5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Back
+        </button>
+        <div class="breadcrumb" aria-label="breadcrumb">
+          <span>Home</span><span aria-hidden="true"> / </span>
+          <span class="breadcrumb-active">Linked List Visualizer</span>
+        </div>
+      </div>
+
+      <!-- ====== LEARN ABOUT LINKED LIST ====== -->
+      <div class="learn-section" id="linkedlist-learn-section">
+        <div class="learn-header">
+          <div class="learn-badge" style="border-color:rgba(236,72,153,.4);background:rgba(236,72,153,.1);color:#f472b6">📚 Educational Content</div>
+          <h2 class="learn-title">Learn About <span style="background:linear-gradient(135deg,#db2777,#ec4899,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Linked Lists</span></h2>
+          <p class="learn-subtitle">Understand Linked Lists before you visualize — read, then take the quiz!</p>
+        </div>
+
+        <!-- Row 1: What is a Linked List + Diagram -->
+        <div class="learn-grid learn-grid-2">
+          <div class="learn-card" style="border-color:rgba(236,72,153,.25)">
+            <div class="learn-card-icon">🔗</div>
+            <h3 class="learn-card-title">What is a Linked List?</h3>
+            <p class="learn-card-body">A <strong>Linked List</strong> is a linear data structure where elements (nodes) are not stored at contiguous memory locations. Instead, each node points to the next.</p>
+            <p class="learn-card-body">This allows for efficient insertion and deletion of elements, as you don't need to shift all other elements like you would in an array.</p>
+            <ul class="learn-pill-list">
+              <li style="background:rgba(236,72,153,.15);color:#f472b6;border-color:rgba(236,72,153,.3)">Dynamic Size</li>
+              <li style="background:rgba(236,72,153,.15);color:#f472b6;border-color:rgba(236,72,153,.3)">Nodes & Pointers</li>
+              <li style="background:rgba(236,72,153,.15);color:#f472b6;border-color:rgba(236,72,153,.3)">No Shifts</li>
+            </ul>
+          </div>
+
+          <!-- Diagram -->
+          <div class="learn-card" style="border-color:rgba(236,72,153,.25);background:linear-gradient(135deg,var(--clr-surface),rgba(236,72,153,.06))">
+            <div class="learn-card-icon">🚂</div>
+            <h3 class="learn-card-title">Nodes and Pointers</h3>
+            <p class="learn-card-body">Each node consists of two parts: the <strong>data</strong> and a <strong>pointer</strong> (reference) to the next node in the sequence.</p>
+            <div class="fifo-diagram" style="padding:10px 0;">
+              <div class="fifo-track" style="justify-content:center;border:none;background:transparent;">
+                <div class="fifo-el" style="--qc:#be185d;border-radius:6px;width:auto;padding:5px 10px;font-size:0.8rem;"><span style="color:#f472b6;font-size:0.6rem;display:block;">HEAD</span>[A|*]</div>
+                <div class="fifo-arrow" style="color:#f472b6">➜</div>
+                <div class="fifo-el" style="--qc:#db2777;border-radius:6px;width:auto;padding:5px 10px;font-size:0.8rem;">[B|*]</div>
+                <div class="fifo-arrow" style="color:#f472b6">➜</div>
+                <div class="fifo-el" style="--qc:#ec4899;border-radius:6px;width:auto;padding:5px 10px;font-size:0.8rem;"><span style="color:#f472b6;font-size:0.6rem;display:block;">TAIL</span>[C|null]</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Real-world examples -->
+        <div class="learn-subsection-title">🌍 Real-World Examples</div>
+        <div class="learn-grid learn-grid-4">
+          <div class="learn-example-card">
+            <div class="example-emoji">🎵</div>
+            <h4>Music Playlist</h4>
+            <p>Songs in a playlist point to the next track. You can easily add a song anywhere without moving the rest.</p>
+          </div>
+          <div class="learn-example-card">
+            <div class="example-emoji">🖼️</div>
+            <h4>Image Viewer</h4>
+            <p>Previous and Next buttons in a photo gallery move you along a linked sequence of images.</p>
+          </div>
+          <div class="learn-example-card">
+            <div class="example-emoji">🌐</div>
+            <h4>Browser Tabs</h4>
+            <p>Browser history or tabs can be maintained as a linked list to quickly navigate forward and back.</p>
+          </div>
+          <div class="learn-example-card">
+            <div class="example-emoji">🎮</div>
+            <h4>Snake Game</h4>
+            <p>The snake's body is often a linked list; as it moves, the tail node is removed and a new head is added.</p>
+          </div>
+        </div>
+
+        <!-- Operations -->
+        <div class="learn-subsection-title">⚙️ Linked List Operations</div>
+        <div class="learn-grid learn-grid-4">
+          <div class="learn-op-card" style="border-top-color:#ec4899">
+            <div class="op-icon">➕</div><h4 class="op-name">Append (Insert)</h4>
+            <p class="op-desc">Adds a new node to the <strong>end</strong> of the list. Updates the tail's next pointer.</p>
+            <code class="op-code">list.append(x)</code>
+          </div>
+          <div class="learn-op-card" style="border-top-color:#f43f5e">
+            <div class="op-icon">➖</div><h4 class="op-name">Delete</h4>
+            <p class="op-desc">Removes a node by changing the previous node's pointer to skip the deleted node.</p>
+            <code class="op-code">list.delete(val)</code>
+          </div>
+          <div class="learn-op-card" style="border-top-color:#8b5cf6">
+            <div class="op-icon">🔍</div><h4 class="op-name">Search</h4>
+            <p class="op-desc">Traverses the list from the head, following pointers until the value is found.</p>
+            <code class="op-code">list.search(val)</code>
+          </div>
+          <div class="learn-op-card" style="border-top-color:#06b6d4">
+            <div class="op-icon">📏</div><h4 class="op-name">Traversal</h4>
+            <p class="op-desc">Visiting each node in the list starting from the <strong>head</strong> to the end.</p>
+            <code class="op-code">list.print()</code>
+          </div>
+        </div>
+
+        <!-- Time complexity table -->
+        <div class="learn-subsection-title">⏱️ Time Complexity</div>
+        <div class="complexity-table-wrap">
+          <table class="complexity-table">
+            <thead><tr><th>Operation</th><th>Time</th><th>Space</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td><span class="op-badge" style="background:rgba(236,72,153,.15);color:#f472b6">Append</span></td><td><span class="complexity-badge good">O(1)*</span></td><td>O(1)</td><td>*O(1) if tail pointer is tracked, else O(n)</td></tr>
+              <tr><td><span class="op-badge" style="background:rgba(244,63,94,.15);color:#fb7185">Delete Node</span></td><td><span class="complexity-badge bad">O(n)</span></td><td>O(1)</td><td>Requires traversal to find the node</td></tr>
+              <tr><td><span class="op-badge" style="background:rgba(139,92,246,.15);color:#a78bfa">Search</span></td><td><span class="complexity-badge bad">O(n)</span></td><td>O(1)</td><td>Must visit nodes sequentially</td></tr>
+              <tr><td><span class="op-badge" style="background:rgba(6,182,212,.15);color:#22d3ee">Insert at Head</span></td><td><span class="complexity-badge good">O(1)</span></td><td>O(1)</td><td>Simply update the head pointer</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Quiz CTA -->
+        <div class="quiz-cta" style="background:linear-gradient(135deg,rgba(236,72,153,.12),rgba(244,114,182,.08));border-color:rgba(236,72,153,.3)">
+          <div class="quiz-cta-text">
+            <h3>Ready to test your Linked List knowledge?</h3>
+            <p>You've read the theory — now challenge yourself with 5 questions!</p>
+          </div>
+          <button class="quiz-open-btn" onclick="openLinkedListQuiz()"
+                  style="background:linear-gradient(135deg,#be185d,#db2777);box-shadow:0 4px 20px rgba(236,72,153,.4)">
+            🧠 Take the Quiz
+          </button>
+        </div>
+      </div><!-- /linkedlist-learn-section -->
+
+      <!-- Divider -->
+      <div class="section-divider" aria-hidden="true"><span>▼ Interactive Visualizer</span></div>
+
+      <!-- ====== LINKED LIST VISUALIZER LAYOUT ====== -->
+      <div class="visualizer-layout">
+
+        <!-- Controls -->
+        <aside class="control-panel" aria-label="Linked List controls">
+          <h2 class="panel-title">List Controls</h2>
+          <div class="input-group">
+            <label for="ll-input" class="input-label">Node Value</label>
+            <input type="text" id="ll-input" class="stack-input" placeholder='e.g. 42 or "hello"' maxlength="10" autocomplete="off" aria-describedby="ll-input-hint"/>
+            <span class="input-hint" id="ll-input-hint">Max 10 characters</span>
+          </div>
+          <div class="btn-group">
+            <button class="action-btn" id="btn-ll-append" onclick="appendNode()"
+                    style="background:linear-gradient(135deg,#be185d,#db2777);box-shadow:0 4px 14px rgba(236,72,153,.3)" aria-label="Append node">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Append Node
+            </button>
+            <button class="action-btn pop-btn" id="btn-ll-delete" onclick="deleteNode()" aria-label="Delete specific node" style="background:linear-gradient(135deg, #ea580c, #f97316);box-shadow:0 4px 14px rgba(249,115,22,.3)">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Delete Node
+            </button>
+            <button class="action-btn" id="btn-ll-delete-first" onclick="deleteFirstNode()" aria-label="Delete first node"
+                    style="background:linear-gradient(135deg,#7c3aed,#8b5cf6);box-shadow:0 4px 14px rgba(139,92,246,.3)">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M4 10l4-4M4 10l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Delete First
+            </button>
+            <button class="action-btn" id="btn-ll-delete-last" onclick="deleteLastNode()" aria-label="Delete last node"
+                    style="background:linear-gradient(135deg,#0369a1,#0ea5e9);box-shadow:0 4px 14px rgba(14,165,233,.3)">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 10H4M16 10l-4-4M16 10l-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Delete Last
+            </button>
+            <button class="action-btn clear-btn" id="btn-ll-clear" onclick="clearLinkedList()" aria-label="Clear linked list">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              Clear List
+            </button>
+          </div>
+          <div class="stats-panel">
+            <div class="stat-card" id="ll-stat-size"><span class="stat-label">Size</span><span class="stat-value" id="ll-size-display">0</span></div>
+            <div class="stat-card" id="ll-stat-head"><span class="stat-label">Head</span><span class="stat-value" id="ll-head-display">—</span></div>
+            <div class="stat-card" id="ll-stat-tail"><span class="stat-label">Tail</span><span class="stat-value" id="ll-tail-display">—</span></div>
+          </div>
+          <div class="message-box" id="ll-message-box" role="status" aria-live="polite"></div>
+          <div class="info-box">
+            <h3 class="info-title">📖 How Linked Lists Work</h3>
+            <ul class="info-list">
+              <li><strong>Append</strong> — adds a node to the end</li>
+              <li><strong>Delete Node</strong> — removes node with given value</li>
+              <li><strong>Delete First</strong> — removes the head node</li>
+              <li><strong>Delete Last</strong> — removes the tail node</li>
+              <li><strong>Head</strong> — points to first node</li>
+              <li><strong>Tail</strong> — points to last node</li>
+            </ul>
+          </div>
+        </aside>
+
+        <!-- Visual Linked List -->
+        <div class="stack-panel" aria-label="Linked List visualization">
+          <div class="stack-label-row">
+            <span class="stack-label">Visual Linked List</span>
+            <span class="capacity-label" id="ll-capacity-label">0 / 8</span>
+          </div>
+          <div class="queue-visual-wrap" style="background: linear-gradient(180deg, rgba(236,72,153,.08), transparent 45%), var(--clr-surface);">
+            <div class="queue-ends-row">
+              <span class="queue-end-badge" style="border-color:rgba(236,72,153,.3);color:#f472b6">HEAD ➡</span>
+              <span class="queue-end-badge" style="border-color:rgba(236,72,153,.3);color:#f472b6">TAIL ➡ NULL</span>
+            </div>
+            <!-- The Linked List track uses the same scrolling logic as queue for simplicity -->
+            <div class="ll-track" id="ll-track" role="list" aria-label="Linked List elements">
+              <!-- elements injected by JS -->
+            </div>
+            <div class="queue-empty-state" id="ll-empty-state">
+              <span>🔗</span>
+              <p>List is empty — Append a node to begin!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         GRAPH VISUALIZER SECTION
+         ====================================================== -->
+    <section id="graph-visualizer" class="page-section visualizer-section hidden" aria-label="Graph Visualizer">
+
+      <!-- Breadcrumb / back -->
+      <div class="section-header">
+        <button class="back-btn" onclick="goHome()" aria-label="Go back to home">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12 5l-5 5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Back
+        </button>
+        <div class="breadcrumb" aria-label="breadcrumb">
+          <span>Home</span><span aria-hidden="true"> / </span>
+          <span class="breadcrumb-active">Graph Visualizer</span>
+        </div>
+      </div>
+
+      <!-- LEARN ABOUT GRAPHS -->
+      <div class="learn-section" id="graph-learn-section">
+        <div class="learn-header">
+          <div class="learn-badge" style="border-color:rgba(16,185,129,.4);background:rgba(16,185,129,.1);color:#34d399">📚 Educational Content</div>
+          <h2 class="learn-title">Learn About <span style="background:linear-gradient(135deg,#059669,#10b981,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Graphs</span></h2>
+          <p class="learn-subtitle">Understand Graphs before you visualize — then challenge yourself with the quiz!</p>
+        </div>
+        <div class="learn-grid learn-grid-2">
+          <div class="learn-card" style="border-color:rgba(16,185,129,.25)">
+            <div class="learn-card-icon">🕸️</div>
+            <h3 class="learn-card-title">What is a Graph?</h3>
+            <p class="learn-card-body">A <strong>Graph</strong> is a non-linear data structure consisting of <strong>vertices</strong> (nodes) connected by <strong>edges</strong>. Unlike trees, graphs can have cycles and multiple connections.</p>
+            <p class="learn-card-body">Graphs model social networks, road maps, computer networks, and dependency trees.</p>
+            <ul class="learn-pill-list">
+              <li style="background:rgba(16,185,129,.15);color:#34d399;border-color:rgba(16,185,129,.3)">Vertices &amp; Edges</li>
+              <li style="background:rgba(16,185,129,.15);color:#34d399;border-color:rgba(16,185,129,.3)">Cycles Allowed</li>
+              <li style="background:rgba(16,185,129,.15);color:#34d399;border-color:rgba(16,185,129,.3)">Non-Linear</li>
+            </ul>
+          </div>
+          <div class="learn-card" style="border-color:rgba(16,185,129,.25);background:linear-gradient(135deg,var(--clr-surface),rgba(16,185,129,.06))">
+            <div class="learn-card-icon">⚖️</div>
+            <h3 class="learn-card-title">Graph Types</h3>
+            <p class="learn-card-body"><strong>Undirected:</strong> A-B also means B-A. <strong>Directed (Digraph):</strong> edges go one way only.</p>
+            <p class="learn-card-body"><strong>Weighted:</strong> edges have a cost (distance). <strong>Unweighted:</strong> all edges are equal. Dijkstra needs weights; BFS works best on unweighted.</p>
+            <ul class="learn-pill-list">
+              <li style="background:rgba(16,185,129,.15);color:#34d399;border-color:rgba(16,185,129,.3)">Directed / Undirected</li>
+              <li style="background:rgba(16,185,129,.15);color:#34d399;border-color:rgba(16,185,129,.3)">Weighted / Unweighted</li>
+            </ul>
+          </div>
+        </div>
+        <div class="learn-grid learn-grid-2" style="margin-top:20px">
+          <div class="learn-card" style="border-color:rgba(16,185,129,.25)">
+            <div class="learn-card-icon">📖</div>
+            <h3 class="learn-card-title">Key Terminology</h3>
+            <ul class="info-list" style="margin-top:4px">
+              <li><strong>Vertex / Node</strong> — a single point in the graph</li>
+              <li><strong>Edge</strong> — connection between two vertices</li>
+              <li><strong>Degree</strong> — number of edges a vertex has</li>
+              <li><strong>Path</strong> — sequence of vertices connected by edges</li>
+              <li><strong>Cycle</strong> — a path that returns to the start vertex</li>
+              <li><strong>Adjacent</strong> — two vertices directly connected by an edge</li>
+            </ul>
+          </div>
+          <div class="learn-card" style="border-color:rgba(16,185,129,.25)">
+            <div class="learn-card-icon">🌍</div>
+            <h3 class="learn-card-title">Real-World Applications</h3>
+            <ul class="info-list" style="margin-top:4px">
+              <li><strong>Navigation (GPS)</strong> — cities as nodes, roads as weighted edges</li>
+              <li><strong>Social Networks</strong> — users as nodes, friendships as edges</li>
+              <li><strong>Internet Routing</strong> — routers find fastest data path</li>
+              <li><strong>Dependency Resolution</strong> — DFS detects circular dependencies</li>
+              <li><strong>Recommendation Systems</strong> — graph of users and items</li>
+            </ul>
+          </div>
+        </div>
+        <div class="learn-subsection-title" style="color:#34d399;border-color:rgba(16,185,129,.2)">⚙️ Graph Algorithms</div>
+        <div class="learn-grid learn-grid-3">
+          <div class="learn-op-card" style="border-top-color:#06b6d4">
+            <div class="op-icon">🌊</div><h4 class="op-name">BFS — Breadth First Search</h4>
+            <p class="op-desc">Explores all neighbours before going deeper. Uses a <strong>Queue</strong>. Guarantees shortest hop-count path on unweighted graphs.</p>
+            <code class="op-code">O(V + E) time · O(V) space</code>
+          </div>
+          <div class="learn-op-card" style="border-top-color:#8b5cf6">
+            <div class="op-icon">🌀</div><h4 class="op-name">DFS — Depth First Search</h4>
+            <p class="op-desc">Dives as deep as possible before backtracking. Uses a <strong>Stack</strong>. Excellent for cycle detection and topological sorting.</p>
+            <code class="op-code">O(V + E) time · O(V) space</code>
+          </div>
+          <div class="learn-op-card" style="border-top-color:#f59e0b">
+            <div class="op-icon">🏆</div><h4 class="op-name">Dijkstra's Algorithm</h4>
+            <p class="op-desc">Greedily picks the closest unvisited vertex. Uses a <strong>Priority Queue</strong>. Finds the true shortest path in weighted non-negative graphs.</p>
+            <code class="op-code">O((V+E) log V) · O(V) space</code>
+          </div>
+        </div>
+        <div class="learn-subsection-title" style="color:#34d399;border-color:rgba(16,185,129,.2)">⏱️ Time Complexity</div>
+        <div class="complexity-table-wrap">
+          <table class="complexity-table">
+            <thead><tr><th>Algorithm</th><th>Time</th><th>Space</th><th>Best For</th></tr></thead>
+            <tbody>
+              <tr><td><span class="op-badge" style="background:rgba(6,182,212,.15);color:#22d3ee">BFS</span></td><td><span class="complexity-badge good">O(V+E)</span></td><td>O(V)</td><td>Shortest path (unweighted), level traversal</td></tr>
+              <tr><td><span class="op-badge" style="background:rgba(139,92,246,.15);color:#a78bfa">DFS</span></td><td><span class="complexity-badge good">O(V+E)</span></td><td>O(V)</td><td>Cycle detection, topological sort</td></tr>
+              <tr><td><span class="op-badge" style="background:rgba(245,158,11,.15);color:#fbbf24">Dijkstra</span></td><td><span class="complexity-badge bad">O((V+E)logV)</span></td><td>O(V)</td><td>Shortest path in weighted graphs</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="quiz-cta" style="background:linear-gradient(135deg,rgba(16,185,129,.12),rgba(52,211,153,.08));border-color:rgba(16,185,129,.3)">
+          <div class="quiz-cta-text">
+            <h3>Ready to test your Graph knowledge?</h3>
+            <p>You have read the theory — challenge yourself with 5 questions on BFS, DFS, and Dijkstra!</p>
+          </div>
+          <button class="quiz-open-btn" onclick="openGraphQuiz()" style="background:linear-gradient(135deg,#059669,#10b981);box-shadow:0 4px 20px rgba(16,185,129,.4)">🧠 Take the Quiz</button>
+        </div>
+      </div>
+
+      <div class="section-divider" aria-hidden="true"><span>▼ Interactive Visualizer</span></div>
+
+      <!-- GRAPH VISUALIZER LAYOUT -->
+      <div class="graph-visualizer-layout">
+
+        <!-- Left: Controls -->
+        <aside class="control-panel" aria-label="Graph controls">
+          <h2 class="panel-title">Graph Controls</h2>
+          <div class="input-group">
+            <label for="graph-algo-select" class="input-label">Algorithm</label>
+            <select id="graph-algo-select" class="graph-select" onchange="onAlgoChange()">
+              <option value="bfs">🌊 BFS — Breadth First Search</option>
+              <option value="dfs">🌀 DFS — Depth First Search</option>
+              <option value="dijkstra">🏆 Dijkstra's Shortest Path</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="graph-start-select" class="input-label">Start Node</label>
+            <select id="graph-start-select" class="graph-select">
+              <option value="A">Node A</option><option value="B">Node B</option><option value="C">Node C</option>
+              <option value="D">Node D</option><option value="E">Node E</option><option value="F">Node F</option>
+              <option value="G">Node G</option><option value="H">Node H</option><option value="I">Node I</option>
+              <option value="J">Node J</option>
+            </select>
+          </div>
+          <div class="btn-group">
+            <button class="action-btn" id="btn-graph-start" onclick="startGraphAnimation()" style="background:linear-gradient(135deg,#059669,#10b981);box-shadow:0 4px 14px rgba(16,185,129,.3)">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 4l10 6-10 6V4z" fill="currentColor"/></svg>
+              Start
+            </button>
+            <button class="action-btn" id="btn-graph-pause" onclick="pauseResumeGraphAnimation()" disabled style="background:linear-gradient(135deg,#b45309,#f59e0b);box-shadow:0 4px 14px rgba(245,158,11,.3)">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="5" y="4" width="4" height="12" rx="1" fill="currentColor"/><rect x="11" y="4" width="4" height="12" rx="1" fill="currentColor"/></svg>
+              <span id="pause-btn-label">Pause</span>
+            </button>
+            <button class="action-btn" id="btn-graph-reset" onclick="resetGraphAnimation()" style="background:linear-gradient(135deg,#b91c1c,#ef4444);box-shadow:0 4px 14px rgba(239,68,68,.3)">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 9A8 8 0 0116 16M4 9V4h5M16 11a8 8 0 01-12 5M16 11v5h-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Reset
+            </button>
+          </div>
+          <div class="graph-step-row">
+            <button class="graph-step-btn" id="btn-graph-prev" onclick="graphPrevStep()" disabled>
+              <svg viewBox="0 0 16 16" fill="none" style="width:13px;height:13px"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Prev
+            </button>
+            <div class="graph-step-counter" id="graph-step-counter">0 / 0</div>
+            <button class="graph-step-btn" id="btn-graph-next" onclick="graphNextStep()" disabled>
+              Next
+              <svg viewBox="0 0 16 16" fill="none" style="width:13px;height:13px"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="speed-group">
+            <div class="speed-header">
+              <span class="input-label">Speed</span>
+              <span class="speed-value" id="speed-value-label">Medium</span>
+            </div>
+            <input type="range" id="graph-speed-slider" class="speed-slider" min="1" max="5" value="3" oninput="onSpeedChange(this.value)">
+            <div class="speed-ticks"><span>Slow</span><span>Fast</span></div>
+          </div>
+          <div class="stats-panel">
+            <div class="stat-card" id="g-stat-steps"><span class="stat-label">Step</span><span class="stat-value" id="g-steps-display">—</span></div>
+            <div class="stat-card" id="g-stat-visited"><span class="stat-label">Visited</span><span class="stat-value" id="g-visited-display">0</span></div>
+          </div>
+          <div class="graph-ds-display" id="graph-ds-display">
+            <div class="graph-ds-label" id="graph-ds-label">Queue</div>
+            <div class="graph-ds-content" id="graph-ds-content"><span class="graph-ds-empty">—</span></div>
+          </div>
+          <div class="message-box" id="graph-message-box" role="status" aria-live="polite"></div>
+          <div class="info-box">
+            <h3 class="info-title" id="graph-algo-info-title">🌊 BFS — How it Works</h3>
+            <ul class="info-list" id="graph-algo-info-list">
+              <li>Start at source, add to queue</li>
+              <li>Visit each neighbour level by level</li>
+              <li>Mark visited to avoid revisiting</li>
+              <li>Guarantees shortest hop-count path</li>
+            </ul>
+          </div>
+        </aside>
+
+        <!-- Right: Canvas + Explanation -->
+        <div class="graph-right-panel">
+          <div class="graph-canvas-header">
+            <span class="stack-label">Visual Graph</span>
+            <span class="capacity-label">10 nodes · 15 edges · Weighted &amp; Undirected</span>
+          </div>
+          <div class="graph-legend">
+            <div class="legend-item"><span class="legend-dot" style="background:#1e293b;border:2px solid #3b82f6"></span>Unvisited</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#f59e0b"></span>In Queue/Stack</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#06b6d4"></span>Current</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#10b981"></span>Visited</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#8b5cf6"></span>Shortest Path</div>
+          </div>
+          <div class="graph-canvas-wrap">
+            <canvas id="graph-canvas" class="graph-canvas" aria-label="Graph visualization canvas"></canvas>
+          </div>
+          <div class="graph-canvas-hint">💡 Drag nodes to rearrange the graph</div>
+          <div class="step-panel" id="step-panel">
+            <div class="step-panel-header">
+              <span class="step-badge" id="step-badge">Step 0</span>
+              <span class="step-algo-tag" id="step-algo-tag">BFS</span>
+            </div>
+            <p class="step-explanation" id="step-explanation">Select an algorithm and press <strong>Start</strong> to begin. Drag nodes to rearrange the graph layout.</p>
+          </div>
+          <div class="traversal-section">
+            <div class="traversal-label" id="traversal-label">Traversal Order</div>
+            <div class="traversal-order" id="traversal-order"><span class="traversal-empty">Not started yet</span></div>
+          </div>
+          <div class="dijkstra-section hidden" id="dijkstra-section">
+            <div class="traversal-label">Distance Table (from source)</div>
+            <div class="complexity-table-wrap">
+              <table class="complexity-table">
+                <thead><tr><th>Node</th><th>Distance</th><th>Via</th></tr></thead>
+                <tbody id="dijkstra-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== QUIZ MODAL ===================== -->
+  <div class="quiz-overlay" id="quiz-overlay" role="dialog" aria-modal="true"
+       aria-labelledby="quiz-modal-title" aria-hidden="true">
+    <div class="quiz-modal">
+
+      <!-- Modal header -->
+      <div class="quiz-modal-header">
+        <div class="quiz-modal-title-row">
+          <span class="quiz-modal-icon">🧠</span>
+          <h2 id="quiz-modal-title">Stack Knowledge Quiz</h2>
+        </div>
+        <button class="quiz-close-btn" id="btn-close-quiz" onclick="closeQuiz()" aria-label="Close quiz">✕</button>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="quiz-progress-bar" aria-hidden="true">
+        <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+      </div>
+      <div class="quiz-progress-text" id="quiz-progress-text" aria-live="polite">Question 1 of 5</div>
+
+      <!-- Question area -->
+      <div class="quiz-question-area" id="quiz-question-area">
+
+        <!-- Question card (injected by JS) -->
+        <div class="quiz-question-card" id="quiz-question-card">
+          <p class="quiz-question-text" id="quiz-question-text"></p>
+          <div class="quiz-options" id="quiz-options" role="list"></div>
+          <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+          <button class="quiz-next-btn hidden" id="btn-quiz-next" onclick="quizNext()">
+            Next Question →
+          </button>
+        </div>
+
+        <!-- Score screen (hidden until quiz ends) -->
+        <div class="quiz-score-screen hidden" id="quiz-score-screen" aria-live="polite">
+          <div class="score-emoji" id="score-emoji">🎉</div>
+          <h3 class="score-title" id="score-title">Quiz Complete!</h3>
+          <div class="score-display" id="score-display">
+            <span class="score-num" id="score-num">0</span>
+            <span class="score-denom">/5</span>
+          </div>
+          <p class="score-msg" id="score-msg"></p>
+          <div class="score-breakdown" id="score-breakdown"></div>
+          <button class="quiz-retake-btn" id="btn-retake" onclick="retakeQuiz()">
+            🔄 Retake Quiz
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== ASK AI CHATBOT ===================== -->
+  <button class="ai-chat-fab" id="ai-chat-fab" type="button" aria-label="Ask AI" aria-expanded="false" aria-controls="ai-chat-popup">
+    <svg class="ai-chat-fab-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 3C7.03 3 3 6.58 3 11c0 2.12.9 4.03 2.36 5.47L4 21l4.76-1.18C10.15 20.59 11.04 21 12 21c4.97 0 9-3.58 9-8s-4.03-8-9-8z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+      <circle cx="8.5" cy="11" r="1" fill="currentColor"/>
+      <circle cx="12" cy="11" r="1" fill="currentColor"/>
+      <circle cx="15.5" cy="11" r="1" fill="currentColor"/>
+    </svg>
+    <span class="ai-chat-fab-label">Ask AI</span>
+  </button>
+
+  <div class="ai-chat-popup hidden" id="ai-chat-popup" role="dialog" aria-modal="true"
+       aria-labelledby="ai-chat-title" aria-hidden="true">
+    <div class="ai-chat-header">
+      <div class="ai-chat-title-row">
+        <span class="ai-chat-icon" aria-hidden="true">🤖</span>
+        <h2 id="ai-chat-title">Ask AI Tutor</h2>
+      </div>
+      <button class="ai-chat-close-btn" id="ai-chat-close" type="button" aria-label="Close chat">✕</button>
+    </div>
+
+    <div class="ai-chat-messages" id="ai-chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+
+    <div class="ai-chat-loading hidden" id="ai-chat-loading" aria-hidden="true">
+      <span class="ai-chat-loading-dot"></span>
+      <span class="ai-chat-loading-dot"></span>
+      <span class="ai-chat-loading-dot"></span>
+      <span class="ai-chat-loading-text">Thinking…</span>
+    </div>
+
+    <form class="ai-chat-input-row" id="ai-chat-form">
+      <input type="text" class="ai-chat-input" id="ai-chat-input"
+             placeholder="Ask about stacks, queues, graphs…" autocomplete="off" maxlength="1000" />
+      <button type="submit" class="ai-chat-send-btn" id="ai-chat-send" aria-label="Send message">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </form>
+  </div>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer" role="contentinfo">
+    <p>Data Structure Visualizer &mdash; Built for learning</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="ai_chat.js"></script>
+</body>
+</html>
